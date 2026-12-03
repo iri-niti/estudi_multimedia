@@ -7,6 +7,8 @@ import Boton from './components/Boton';
 import PantallaImagenes from './screens/PantallaImagenes'; //F1-Imagenes
 import PantallaProcesar from './screens/PantallaProcesar'; //F2-Procesamiento
 import PantallaAudio from './screens/PantallaAudio'; //F3-Audio
+import PantallaVideo from './screens/PantallaVideo'; //F4-Video
+import PantallaAnimaciones from './screens/PantallaAnimaciones'; //F5-Animaciones
 
 export default function App() {
     // 'menu' es la pantalla inicial
@@ -24,10 +26,17 @@ export default function App() {
     if (pantalla === 'procesar') {
         return <PantallaProcesar onVolver={volverAlMenu} />;
     }
-
     //F3-Audio
     if (pantalla === 'audio') {
         return <PantallaAudio onVolver={volverAlMenu} />;
+    }
+    //F4-Video
+    if (pantalla === 'video') {
+        return <PantallaVideo onVolver={volverAlMenu} />;
+    }
+    //F5-Animaciones
+    if (pantalla === 'animaciones') {
+        return <PantallaAnimaciones onVolver={volverAlMenu} />;
     }
 
     // Si no es ninguna de las anteriores, mostramos el menú
@@ -40,6 +49,8 @@ export default function App() {
             <Boton texto="Imágenes" onPress={() => setPantalla('imagenes')} />
             <Boton texto="Procesar" onPress={() => setPantalla('procesar')} />
             <Boton texto="Audio" onPress={() => setPantalla('audio')} />
+            <Boton texto="Vídeo" onPress={() => setPantalla('video')} />
+            <Boton texto="Animaciones" onPress={() => setPantalla('animaciones')} />
             { }
         </View>
     );

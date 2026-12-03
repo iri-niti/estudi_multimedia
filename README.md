@@ -34,3 +34,27 @@ Gravar notes de veu, mantenir-ne una llista i reproduir-les. Mostrar l'estat de 
 | Grabar 3 notas y reproducir la 2.ª | Suena la 2.ª y se marca con borde |
 | Borrar una nota mientras suena | Se para y desaparece |
 | Denegar el permiso del micrófono | Grabar desactivado + mensaje |
+
+
+F4 · Vídeo  (CA e, g)
+Reproduir vídeo local, remot i HLS. Incorporar controls propis i gestionar errors de reproducció.
+
+Fuente del video: https://www.pexels.com/es-es/buscar/videos/pulpo/
+
+|Caso	| Qué debe pasar |
+|--------|------|
+| Fuente Local	| Se ve tu vídeo, estado «Listo» |
+| Fuente Remoto MP4	| Pasa por «Cargando…» y luego se ve |
+| Fuente HLS	| Se ve el vídeo por streaming |
+| Fuente Roto	| Mensaje rojo + Reintentar |
+| Modo avión + Remoto	| Error controlado; al quitar el modo avión, Reintentar funciona |
+−10 s / +10 s	| El tiempo salta |
+
+
+F5 · Animacions (CA f)
+Implementar dues animacions amb inici, finalització i neteja dels recursos.
+| Caso	|Qué debe pasar|
+|--------|------|
+|Iniciar entrada	|La caja sube, gira y aparece. Estado «Finalizada»|
+|Detener a mitad	|Estado «Interrumpida»|
+|Iniciar latido y volver al menú	|En la terminal sale el mensaje de limpieza|
