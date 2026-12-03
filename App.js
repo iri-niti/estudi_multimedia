@@ -6,6 +6,7 @@ import { StatusBar } from 'expo-status-bar';
 import Boton from './components/Boton';
 import PantallaImagenes from './screens/PantallaImagenes'; //F1-Imagenes
 import PantallaProcesar from './screens/PantallaProcesar'; //F2-Procesamiento
+import PantallaAudio from './screens/PantallaAudio'; //F3-Audio
 
 export default function App() {
     // 'menu' es la pantalla inicial
@@ -24,6 +25,11 @@ export default function App() {
         return <PantallaProcesar onVolver={volverAlMenu} />;
     }
 
+    //F3-Audio
+    if (pantalla === 'audio') {
+        return <PantallaAudio onVolver={volverAlMenu} />;
+    }
+
     // Si no es ninguna de las anteriores, mostramos el menú
     return (
         <View style={estilos.contenedor}>
@@ -33,7 +39,8 @@ export default function App() {
 
             <Boton texto="Imágenes" onPress={() => setPantalla('imagenes')} />
             <Boton texto="Procesar" onPress={() => setPantalla('procesar')} />
-            {/* En los siguientes pasos añadiremos aquí: Audio, Vídeo y Animaciones */}
+            <Boton texto="Audio" onPress={() => setPantalla('audio')} />
+            { }
         </View>
     );
 }
