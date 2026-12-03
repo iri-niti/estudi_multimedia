@@ -5,9 +5,9 @@ import * as ImagePicker from 'expo-image-picker';
 import Boton from '../components/Boton';
 
 export default function PantallaImagenes({ onVolver }) {
-    // La imagen elegida (o null si no hay ninguna)
+    // La imagen elegida (o null si no hay ninguna):
     const [imagen, setImagen] = useState(null);
-    // Si algo falla, guardamos aquí el mensaje y qué hacer para reintentar
+    // Si algo falla, guardamos aquí el mensaje y qué hacer para reintentar:
     const [error, setError] = useState(null);
 
     // ---------- 1. Elegir de la galería ----------

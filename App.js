@@ -4,7 +4,8 @@ import { useState } from 'react';
 import { View, Text, StyleSheet } from 'react-native';
 import { StatusBar } from 'expo-status-bar';
 import Boton from './components/Boton';
-import PantallaImagenes from './screens/PantallaImagenes';
+import PantallaImagenes from './screens/PantallaImagenes'; //F1-Imagenes
+import PantallaProcesar from './screens/PantallaProcesar'; //F2-Procesamiento
 
 export default function App() {
     // 'menu' es la pantalla inicial
@@ -14,9 +15,13 @@ export default function App() {
     function volverAlMenu() {
         setPantalla('menu');
     }
-
+    //F1-Imagenes
     if (pantalla === 'imagenes') {
         return <PantallaImagenes onVolver={volverAlMenu} />;
+    }
+    //F2-Procesamiento
+    if (pantalla === 'procesar') {
+        return <PantallaProcesar onVolver={volverAlMenu} />;
     }
 
     // Si no es ninguna de las anteriores, mostramos el menú
@@ -27,7 +32,8 @@ export default function App() {
             <Text style={estilos.subtitulo}>Elige una sección</Text>
 
             <Boton texto="Imágenes" onPress={() => setPantalla('imagenes')} />
-            {/* En los siguientes pasos añadiremos aquí: Procesar, Audio, Vídeo y Animaciones */}
+            <Boton texto="Procesar" onPress={() => setPantalla('procesar')} />
+            {/* En los siguientes pasos añadiremos aquí: Audio, Vídeo y Animaciones */}
         </View>
     );
 }
