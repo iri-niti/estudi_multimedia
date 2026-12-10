@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { View, Text, Image, StyleSheet, ScrollView, Linking } from 'react-native';
 import * as ImagePicker from 'expo-image-picker';
 import Boton from '../components/Boton';
+import colores from '../theme/colores';
 
 export default function PantallaImagenes({ onVolver }) {
     // La imagen elegida (o null si no hay ninguna):
@@ -120,10 +121,11 @@ const estilos = StyleSheet.create({
     contenedor: {
         padding: 24,
         paddingTop: 60,
-        backgroundColor: '#f3f4f6',
+        backgroundColor: colores.fondo,
         flexGrow: 1,
     },
     titulo: {
+        color: colores.texto,
         fontSize: 24,
         fontWeight: 'bold',
         marginBottom: 12,
@@ -134,7 +136,7 @@ const estilos = StyleSheet.create({
         marginVertical: 8,
     },
     tarjeta: {
-        backgroundColor: 'white',
+        backgroundColor: colores.tarjeta,
         borderRadius: 12,
         padding: 16,
         marginVertical: 12,
@@ -145,17 +147,17 @@ const estilos = StyleSheet.create({
     },
     vacio: {
         textAlign: 'center',
-        color: '#6b7280',
+        color: colores.textoSuave,
         marginVertical: 24,
     },
     cajaError: {
-        backgroundColor: '#fee2e2',
+        backgroundColor: colores.errorFondo,
         borderRadius: 12,
         padding: 12,
         marginVertical: 12,
     },
     textoError: {
-        color: '#b91c1c',
+        color: colores.errorTexto,
         marginBottom: 6,
     },
 });

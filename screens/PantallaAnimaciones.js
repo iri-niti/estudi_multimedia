@@ -4,6 +4,7 @@
 import { useState, useRef, useEffect } from 'react';
 import { View, Text, StyleSheet, ScrollView, Animated, Easing } from 'react-native';
 import Boton from '../components/Boton';
+import colores from '../theme/colores';
 
 export default function PantallaAnimaciones({ onVolver }) {
     // Animated.Value es "el número que cambia con el tiempo".
@@ -128,13 +129,13 @@ export default function PantallaAnimaciones({ onVolver }) {
 }
 
 const estilos = StyleSheet.create({
-    contenedor: { padding: 24, paddingTop: 60, backgroundColor: '#f3f4f6', flexGrow: 1 },
-    titulo: { fontSize: 24, fontWeight: 'bold', marginBottom: 12 },
+    contenedor: { padding: 24, paddingTop: 60, backgroundColor: colores.fondo, flexGrow: 1 },
+    titulo: { fontSize: 24, fontWeight: 'bold', color: colores.texto, marginBottom: 12 },
     subtitulo: { fontSize: 16, fontWeight: 'bold' },
-    tarjeta: { backgroundColor: 'white', borderRadius: 12, padding: 16, marginVertical: 8 },
+    tarjeta: { backgroundColor: colores.tarjeta, borderRadius: 12, padding: 16, marginVertical: 8 },
     escenario: { height: 150, alignItems: 'center', justifyContent: 'center', overflow: 'hidden' },
-    caja: { width: 100, height: 100, borderRadius: 16, backgroundColor: '#4f46e5', alignItems: 'center', justifyContent: 'center' },
-    textoCaja: { color: 'white', fontSize: 20, fontWeight: 'bold' },
+    caja: { width: 100, height: 100, borderRadius: 16, backgroundColor: colores.principal, alignItems: 'center', justifyContent: 'center' },
+    textoCaja: { color: colores.textoBoton, fontSize: 20, fontWeight: 'bold' },
     corazon: { fontSize: 60 },
     estado: { textAlign: 'center', marginBottom: 6 },
     fila: { flexDirection: 'row', gap: 8 },
