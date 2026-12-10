@@ -23,7 +23,8 @@
     "plugins": [
       "expo-audio",
       "expo-asset",
-      "expo-video"
+      "expo-video",
+      "expo-status-bar"
     ]
   }
 }
