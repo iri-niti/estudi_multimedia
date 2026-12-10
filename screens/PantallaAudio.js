@@ -12,6 +12,7 @@ import {
     setAudioModeAsync,
 } from 'expo-audio';
 import Boton from '../components/Boton';
+import colores from '../theme/colores';
 
 // Pasa segundos a formato m:ss (ej: 75 → "1:15")
 function formatoTiempo(segundos) {
@@ -195,18 +196,18 @@ export default function PantallaAudio({ onVolver }) {
 }
 
 const estilos = StyleSheet.create({
-    contenedor: { padding: 24, paddingTop: 60, backgroundColor: '#f3f4f6', flexGrow: 1 },
-    titulo: { fontSize: 24, fontWeight: 'bold', marginBottom: 12 },
+    contenedor: { padding: 24, paddingTop: 60, backgroundColor: colores.fondo, flexGrow: 1 },
+    titulo: { fontSize: 24, fontWeight: 'bold', color: colores.texto, marginBottom: 12 },
     subtitulo: { fontSize: 16, fontWeight: 'bold', marginTop: 16, marginBottom: 6 },
     negrita: { fontWeight: 'bold' },
-    tarjeta: { backgroundColor: 'white', borderRadius: 12, padding: 16, marginVertical: 12, alignItems: 'stretch' },
+    tarjeta: { backgroundColor: colores.tarjeta, borderRadius: 12, padding: 16, marginVertical: 12, alignItems: 'stretch' },
     estado: { textAlign: 'center', fontSize: 16 },
     contador: { textAlign: 'center', fontSize: 40, fontWeight: 'bold', marginVertical: 8 },
-    vacio: { textAlign: 'center', color: '#6b7280', marginVertical: 16 },
-    nota: { backgroundColor: 'white', borderRadius: 12, padding: 12, marginVertical: 4 },
-    notaActual: { borderWidth: 2, borderColor: '#4f46e5' },
+    vacio: { textAlign: 'center', color: colores.textoSuave, marginVertical: 16 },
+    nota: { backgroundColor: colores.tarjeta, borderRadius: 12, padding: 12, marginVertical: 4 },
+    notaActual: { borderWidth: 2, borderColor: colores.principal },
     fila: { flexDirection: 'row', gap: 8 },
     flex: { flex: 1 },
-    cajaError: { backgroundColor: '#fee2e2', borderRadius: 12, padding: 12, marginVertical: 12 },
-    textoError: { color: '#b91c1c', marginBottom: 6 },
+    cajaError: { backgroundColor: colores.errorFondo, borderRadius: 12, padding: 12, marginVertical: 12 },
+    textoError: { color: colores.errorTexto, marginBottom: 6 },
 });

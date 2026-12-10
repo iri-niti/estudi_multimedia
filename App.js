@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { View, Text, StyleSheet } from 'react-native';
 import { StatusBar } from 'expo-status-bar';
 import Boton from './components/Boton';
+import colores from './theme/colores';
 import PantallaImagenes from './screens/PantallaImagenes'; //F1-Imagenes
 import PantallaProcesar from './screens/PantallaProcesar'; //F2-Procesamiento
 import PantallaAudio from './screens/PantallaAudio'; //F3-Audio
@@ -59,18 +60,19 @@ export default function App() {
 const estilos = StyleSheet.create({
     contenedor: {
         flex: 1,
-        backgroundColor: '#f3f4f6',
+        backgroundColor: colores.fondo,
         padding: 24,
         paddingTop: 80,
     },
     titulo: {
+        color: colores.texto,
         fontSize: 28,
         fontWeight: 'bold',
         textAlign: 'center',
     },
     subtitulo: {
         fontSize: 16,
-        color: '#6b7280',
+        color: colores.textoSuave,
         textAlign: 'center',
         marginBottom: 24,
     },

@@ -6,6 +6,7 @@ import * as ImagePicker from 'expo-image-picker';
 import { ImageManipulator, SaveFormat } from 'expo-image-manipulator'; //Diapo redimensionar
 import { File } from 'expo-file-system'; //Diapo redimensionar
 import Boton from '../components/Boton';
+import colores from '../theme/colores';
 
 // Devuelve el tamaño de un archivo en KB (o null si no existe) //Diapo redimensionar
 function tamanoEnKB(uri) {
@@ -179,19 +180,20 @@ export default function PantallaProcesar({ onVolver }) {
 }
 
 const estilos = StyleSheet.create({
-    contenedor: { padding: 24, paddingTop: 60, backgroundColor: '#f3f4f6', flexGrow: 1 },
-    titulo: { fontSize: 24, fontWeight: 'bold', marginBottom: 12 },
+    contenedor: { padding: 24, paddingTop: 60, backgroundColor: colores.fondo, flexGrow: 1 },
+    titulo: { fontSize: 24, fontWeight: 'bold', color: colores.texto, marginBottom: 12 },
     subtitulo: { fontSize: 16, fontWeight: 'bold', marginTop: 16, marginBottom: 6 },
     negrita: { fontWeight: 'bold', marginTop: 6 },
-    tarjeta: { backgroundColor: 'white', borderRadius: 12, padding: 16, marginVertical: 12 },
+    tarjeta: { backgroundColor: colores.tarjeta, borderRadius: 12, padding: 16, marginVertical: 12 },
     imagen: { width: '100%', height: 200 },
-    vacio: { textAlign: 'center', color: '#6b7280', marginVertical: 16 },
+    vacio: { textAlign: 'center', color: colores.textoSuave, marginVertical: 16 },
     fila: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
-    opcion: { borderWidth: 1, borderColor: '#4f46e5', borderRadius: 20, paddingVertical: 6, paddingHorizontal: 14 },
-    opcionActiva: { backgroundColor: '#4f46e5' },
-    textoActivo: { color: 'white', fontWeight: 'bold' },
-    resultado: { flexDirection: 'row', gap: 12, backgroundColor: 'white', borderRadius: 12, padding: 10, marginVertical: 4, alignItems: 'center' },
+    opcion: { borderWidth: 1, borderColor: colores.principal, borderRadius: 20, paddingVertical: 6, paddingHorizontal: 14 },
+    opcionActiva: { backgroundColor: colores.principal },
+    textoActivo: { color: colores.textoBoton, fontWeight: 'bold' },
+    textoOpcion: { color: colores.principalOscuro },
+    resultado: { flexDirection: 'row', gap: 12, backgroundColor: colores.tarjeta, borderRadius: 12, padding: 10, marginVertical: 4, alignItems: 'center' },
     miniatura: { width: 60, height: 60, borderRadius: 6 },
-    cajaError: { backgroundColor: '#fee2e2', borderRadius: 12, padding: 12, marginVertical: 12 },
-    textoError: { color: '#b91c1c', marginBottom: 6 },
+    cajaError: { backgroundColor: colores.errorFondo, borderRadius: 12, padding: 12, marginVertical: 12 },
+    textoError: { color: colores.errorTexto, marginBottom: 6 },
 });

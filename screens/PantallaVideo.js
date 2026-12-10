@@ -4,12 +4,13 @@ import { View, Text, StyleSheet, ScrollView, Pressable } from 'react-native';
 import { useVideoPlayer, VideoView } from 'expo-video';
 import { useEvent, useEventListener } from 'expo';
 import Boton from '../components/Boton';
+import colores from '../theme/colores';
 
 // Las fuentes que se pueden elegir.
 // "origen" puede ser un archivo del proyecto (require) o una dirección de internet.
 const FUENTES = [
     { id: 'local', nombre: 'Local', origen: require('../assets/video.mp4') },
-    { id: 'remoto', nombre: 'Remoto MP4', origen: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4' },
+    { id: 'remoto', nombre: 'Remoto MP4', origen: 'https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4' },
     { id: 'hls', nombre: 'HLS', origen: 'https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8' },
     { id: 'roto', nombre: 'Roto (error)', origen: 'https://example.com/no-existe.mp4' }, // para probar errores
 ];
@@ -94,7 +95,7 @@ export default function PantallaVideo({ onVolver }) {
                         onPress={() => cambiarFuente(f)}
                         style={[estilos.opcion, fuente.id === f.id && estilos.opcionActiva]}
                     >
-                        <Text style={fuente.id === f.id ? estilos.textoActivo : null}>{f.nombre}</Text>
+                        <Text style={fuente.id === f.id ? estilos.textoActivo : estilos.textoOpcion}>{f.nombre}</Text>
                     </Pressable>
                 ))}
             </View>
@@ -139,17 +140,18 @@ export default function PantallaVideo({ onVolver }) {
 }
 
 const estilos = StyleSheet.create({
-    contenedor: { padding: 24, paddingTop: 60, backgroundColor: '#f3f4f6', flexGrow: 1 },
-    titulo: { fontSize: 24, fontWeight: 'bold', marginBottom: 12 },
+    contenedor: { padding: 24, paddingTop: 60, backgroundColor: colores.fondo, flexGrow: 1 },
+    titulo: { fontSize: 24, fontWeight: 'bold', color: colores.texto, marginBottom: 12 },
     negrita: { fontWeight: 'bold' },
     video: { width: '100%', aspectRatio: 16 / 9, backgroundColor: 'black', borderRadius: 8, marginVertical: 12 },
-    tarjeta: { backgroundColor: 'white', borderRadius: 12, padding: 12, marginBottom: 8 },
+    tarjeta: { backgroundColor: colores.tarjeta, borderRadius: 12, padding: 12, marginBottom: 8 },
     fila: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
     flex: { flex: 1 },
-    opcion: { borderWidth: 1, borderColor: '#4f46e5', borderRadius: 20, paddingVertical: 6, paddingHorizontal: 12 },
-    opcionActiva: { backgroundColor: '#4f46e5' },
-    textoActivo: { color: 'white', fontWeight: 'bold' },
-    cajaError: { backgroundColor: '#fee2e2', borderRadius: 12, padding: 12, marginVertical: 8 },
-    textoError: { color: '#b91c1c', marginBottom: 4 },
-    detalle: { color: '#7f1d1d', fontSize: 12, marginBottom: 6 },
+    opcion: { borderWidth: 1, borderColor: colores.principal, borderRadius: 20, paddingVertical: 6, paddingHorizontal: 12 },
+    opcionActiva: { backgroundColor: colores.principal },
+    textoActivo: { color: colores.textoBoton, fontWeight: 'bold' },
+    textoOpcion: { color: colores.principalOscuro },
+    cajaError: { backgroundColor: colores.errorFondo, borderRadius: 12, padding: 12, marginVertical: 8 },
+    textoError: { color: colores.errorTexto, marginBottom: 4 },
+    detalle: { color: colores.errorTexto, fontSize: 12, marginBottom: 6 },
 });
