@@ -100,25 +100,25 @@ Fuente del video: https://www.pexels.com/es-es/buscar/videos/pulpo/
 | 17 | Fuente Local	| Se ve tu vídeo, estado «Listo» | ✅|
 | 18 | Fuente Remoto MP4	| Pasa por «Cargando…» y luego se ve | ✅|
 | 19 | Fuente HLS	| Se ve el vídeo por streaming | ✅|
-| 20 | Fuente Roto	| Mensaje rojo + Reintentar | ❌ |
-| 21 | Modo avión + Remoto	| Error controlado; al quitar el modo avión, Reintentar funciona |
-| 22 | −10 s / +10 s	| El tiempo salta |
+| 20 | Fuente Roto	| Mensaje rojo + Reintentar | ✅|
+| 21 | Modo avión + Remoto	| Error controlado; al quitar el modo avión, Reintentar funciona |✅|
+| 22 | −10 s / +10 s	| El tiempo salta |✅|
 
 
 #### F5 · Animacions (CA f)
 Implementar dues animacions amb inici, finalització i neteja dels recursos.
-| Caso	|Qué debe pasar|
-|--------|------|
-|Iniciar entrada	|La caja sube, gira y aparece. Estado «Finalizada»|
-|Detener a mitad	|Estado «Interrumpida»|
-|Iniciar latido y volver al menú	|En la terminal sale el mensaje de limpieza|
+| # | Caso	|Qué debe pasar| Resultado final |
+|---|--------|------|---|
+| 23 | Iniciar entrada	|La caja sube, gira y aparece. Estado «Finalizada»|✅|
+| 24 | Detener a mitad	|Estado «Interrumpida»|✅|
+| 25 | Iniciar latido y volver al menú	|En la terminal sale el mensaje de limpieza|✅|
 
 
 ## 6. Limitaciones conocidas
  
 - Las notas de voz se guardan solo mientras la app está abierta: **al cerrarla, la lista se pierde**.
 - Las imágenes procesadas se guardan en la memoria caché y el sistema puede borrarlas.
-- Con Expo Go el audio y el vídeo solo funcionan **en primer plano** (en segundo plano haría falta una development build).
+- Con Expo Go el audio y el vídeo solo funcionan **en primer plano**.
 - Los vídeos remoto y HLS necesitan conexión a internet.
 - La primera URL del vídeo remoto devolvía error 403 (acceso prohibido). La app mostró el error correctamente y se ha cambiado por otra fuente
  
@@ -126,6 +126,10 @@ Implementar dues animacions amb inici, finalització i neteja dels recursos.
  
 | Recurso | Fuente | Licencia |
 |---|---|---|
-| `assets/video.mp4` | `[enlace de Pexels u otro]` | `[Licencia de Pexels / propio]` |
+| `assets/video.mp4` | https://www.pexels.com/es-es/buscar/videos/pulpo/ | Licencia de Pexels |
 | Vídeo remoto y HLS: *Big Buck Bunny* | Blender Foundation | CC BY 3.0 |
 | Iconos de la plantilla de Expo | Expo | MIT |
+
+## 8. Incidencias durante el desarrollo
+
+El proyecto estaba en una carpeta de Dropbox y `npx expo start` daba error `EINVAL readlink` en node_modules. Se movió a una carpeta local sin sincronizar y se solucionó. El historial de Git no se ha visto afectado.
